@@ -1,0 +1,1809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClawWorker — Ideas Library</title>
+
+  <!-- ─── Google Fonts ─────────────────────────────────────────────────── -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ═══════════════════════════════════════════════════════════════════════
+       DESIGN TOKENS
+    ═══════════════════════════════════════════════════════════════════════ */
+    :root {
+      --color-bg:           #f5f4f1;
+      --color-surface:      #ffffff;
+      --color-surface-alt:  #fafaf8;
+      --color-border:       #e8e6e1;
+      --color-border-hover: #d0cdc6;
+
+      --color-primary:      #1a1a1a;
+      --color-primary-soft: #2d2d2d;
+      --color-accent:       #5b4cf5;
+      --color-accent-light: #ede9fe;
+      --color-accent-mid:   #7c6cf7;
+
+      --color-text-1:       #1a1a1a;
+      --color-text-2:       #555250;
+      --color-text-3:       #8c8984;
+      --color-text-inv:     #ffffff;
+
+      --color-tag-bg:       #f0eeec;
+      --color-tag-text:     #4a4845;
+
+      /* Role pill colours */
+      --role-pm:       #dbeafe;
+      --role-pm-text:  #1d4ed8;
+      --role-ba:       #d1fae5;
+      --role-ba-text:  #065f46;
+      --role-ops:      #fef3c7;
+      --role-ops-text: #92400e;
+      --role-hr:       #fce7f3;
+      --role-hr-text:  #9d174d;
+      --role-sales:    #ffe4e6;
+      --role-sales-text:#9f1239;
+      --role-mkt:      #e0e7ff;
+      --role-mkt-text: #3730a3;
+      --role-fin:      #ecfdf5;
+      --role-fin-text: #14532d;
+      --role-cs:       #fff7ed;
+      --role-cs-text:  #9a3412;
+      --role-exec:     #f1f5f9;
+      --role-exec-text:#1e3a5f;
+      --role-res:      #fdf4ff;
+      --role-res-text: #6b21a8;
+      --role-pjm:      #f0fdf4;
+      --role-pjm-text: #166534;
+
+      /* Dev & DevOps */
+      --role-dev:      #f0f9ff;
+      --role-dev-text: #0369a1;
+      --role-dvo:      #1e293b;
+      --role-dvo-text: #e2e8f0;
+
+      --shadow-sm:   0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+      --shadow-md:   0 4px 16px rgba(0,0,0,.08), 0 1px 4px rgba(0,0,0,.04);
+      --shadow-lg:   0 12px 40px rgba(0,0,0,.14), 0 4px 12px rgba(0,0,0,.06);
+      --shadow-card-hover: 0 8px 28px rgba(91,76,245,.12), 0 2px 8px rgba(0,0,0,.06);
+
+      --radius-sm:  8px;
+      --radius-md:  12px;
+      --radius-lg:  18px;
+      --radius-xl:  24px;
+
+      --font-sans:  'Inter', system-ui, -apple-system, sans-serif;
+
+      --transition-fast: 0.15s ease;
+      --transition-mid:  0.25s ease;
+      --transition-slow: 0.35s cubic-bezier(.4,0,.2,1);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       RESET & BASE
+    ═══════════════════════════════════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-bg);
+      color: var(--color-text-1);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       HEADER
+    ═══════════════════════════════════════════════════════════════════════ */
+    .site-header {
+      background: var(--color-surface);
+      border-bottom: 1px solid var(--color-border);
+      padding: 0 32px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .logo-mark {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-mid) 100%);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      color: #fff;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-text {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--color-text-1);
+      letter-spacing: -0.3px;
+    }
+
+    .logo-badge {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--color-accent);
+      background: var(--color-accent-light);
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       HERO SECTION
+    ═══════════════════════════════════════════════════════════════════════ */
+    .hero {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 52px 32px 36px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--color-accent);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .hero-eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--color-accent);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: .4; }
+    }
+
+    .hero-title {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 700;
+      letter-spacing: -1.2px;
+      line-height: 1.15;
+      color: var(--color-text-1);
+      margin-bottom: 12px;
+    }
+
+    .hero-title span {
+      background: linear-gradient(135deg, var(--color-accent) 0%, #9c8cf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: 17px;
+      font-weight: 400;
+      color: var(--color-text-2);
+      line-height: 1.6;
+      max-width: 540px;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       CONTROLS STRIP
+    ═══════════════════════════════════════════════════════════════════════ */
+    .controls {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px 28px;
+    }
+
+    /* Search */
+    .search-wrap {
+      position: relative;
+      max-width: 420px;
+      margin-bottom: 20px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--color-text-3);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 16px 11px 42px;
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-md);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: var(--color-text-1);
+      background: var(--color-surface);
+      outline: none;
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .search-input::placeholder { color: var(--color-text-3); }
+
+    .search-input:focus {
+      border-color: var(--color-accent);
+      box-shadow: 0 0 0 3px rgba(91,76,245,.1);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--color-tag-bg);
+      border: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-text-3);
+      transition: background var(--transition-fast), color var(--transition-fast);
+      font-size: 13px;
+    }
+
+    .search-clear:hover {
+      background: var(--color-border-hover);
+      color: var(--color-text-1);
+    }
+
+    .search-clear.visible { display: flex; }
+
+    /* Role filter buttons */
+    .filter-group-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--color-text-3);
+      margin-bottom: 10px;
+    }
+
+    .role-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .role-btn {
+      padding: 7px 15px;
+      border-radius: 100px;
+      border: 1.5px solid var(--color-border);
+      background: var(--color-surface);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--color-text-2);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      white-space: nowrap;
+      line-height: 1;
+    }
+
+    .role-btn:hover {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+      background: var(--color-accent-light);
+    }
+
+    .role-btn.active {
+      background: var(--color-accent);
+      border-color: var(--color-accent);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(91,76,245,.25);
+    }
+
+
+    /* Results count */
+    .results-bar {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .results-count {
+      font-size: 13px;
+      color: var(--color-text-3);
+      font-weight: 400;
+    }
+
+    .results-count strong {
+      color: var(--color-text-1);
+      font-weight: 600;
+    }
+
+    .clear-filters-btn {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-accent);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 6px;
+      transition: background var(--transition-fast);
+      display: none;
+    }
+
+    .clear-filters-btn:hover { background: var(--color-accent-light); }
+    .clear-filters-btn.visible { display: block; }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       CARD GRID
+    ═══════════════════════════════════════════════════════════════════════ */
+    .card-grid {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px 80px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    /* Card */
+    .card {
+      background: var(--color-surface);
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      cursor: pointer;
+      transition:
+        transform var(--transition-mid),
+        box-shadow var(--transition-mid),
+        border-color var(--transition-mid);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(135deg, rgba(91,76,245,.04) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity var(--transition-mid);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-card-hover);
+      border-color: rgba(91,76,245,.3);
+    }
+
+    .card:hover::before { opacity: 1; }
+
+    .card:active { transform: translateY(-2px); }
+
+    /* Card top row */
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-role-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 100px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .card-category {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--color-text-3);
+      text-align: right;
+      line-height: 1.4;
+    }
+
+    /* Card body */
+    .card-title {
+      font-size: 15px;
+      font-weight: 650;
+      letter-spacing: -0.3px;
+      color: var(--color-text-1);
+      line-height: 1.4;
+    }
+
+    .card-summary {
+      font-size: 13px;
+      color: var(--color-text-2);
+      line-height: 1.6;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Tags */
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .card-tag {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--color-tag-text);
+      background: var(--color-tag-bg);
+      padding: 3px 9px;
+      border-radius: 100px;
+      border: 1px solid var(--color-border);
+      transition: all var(--transition-fast);
+      cursor: pointer;
+    }
+
+    .card-tag:hover {
+      background: var(--color-accent-light);
+      color: var(--color-accent);
+      border-color: rgba(91,76,245,.3);
+    }
+
+    /* CTA button */
+    .card-footer {
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    .btn-try {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--color-border);
+      background: transparent;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-text-1);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .btn-try svg { flex-shrink: 0; transition: transform var(--transition-fast); }
+
+    .card:hover .btn-try {
+      background: var(--color-accent);
+      border-color: var(--color-accent);
+      color: #fff;
+      box-shadow: 0 3px 12px rgba(91,76,245,.3);
+    }
+
+    .card:hover .btn-try svg { transform: translateX(2px); }
+
+    /* Empty state */
+    .empty-state {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 20px;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .empty-icon {
+      font-size: 48px;
+      opacity: .4;
+    }
+
+    .empty-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--color-text-1);
+    }
+
+    .empty-sub {
+      font-size: 14px;
+      color: var(--color-text-3);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       MODAL OVERLAY & CONTAINER
+    ═══════════════════════════════════════════════════════════════════════ */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(20,18,16,.5);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition-slow);
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal {
+      background: var(--color-surface);
+      border-radius: var(--radius-xl);
+      width: 100%;
+      max-width: 600px;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--color-border);
+      transform: scale(.96) translateY(12px);
+      transition: transform var(--transition-slow), opacity var(--transition-slow);
+      opacity: 0;
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-border) transparent;
+    }
+
+    .modal-overlay.open .modal {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+
+    /* Modal sections */
+    .modal-topbar {
+      padding: 24px 24px 0;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .modal-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .modal-role-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 100px;
+    }
+
+    .modal-category {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-text-3);
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1.5px solid var(--color-border);
+      background: var(--color-surface);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-text-3);
+      flex-shrink: 0;
+      transition: all var(--transition-fast);
+    }
+
+    .modal-close:hover {
+      background: var(--color-bg);
+      color: var(--color-text-1);
+      border-color: var(--color-border-hover);
+    }
+
+    .modal-body {
+      padding: 16px 24px 24px;
+    }
+
+    .modal-title {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--color-text-1);
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .modal-summary {
+      font-size: 14px;
+      color: var(--color-text-2);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .modal-divider {
+      border: none;
+      border-top: 1px solid var(--color-border);
+      margin: 20px 0;
+    }
+
+    .modal-prompt-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-text-3);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .modal-prompt-label-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--color-accent);
+      border-radius: 50%;
+    }
+
+    .modal-prompt-box {
+      background: var(--color-surface-alt);
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      font-size: 13.5px;
+      color: var(--color-text-1);
+      line-height: 1.75;
+      white-space: pre-wrap;
+      font-family: var(--font-sans);
+      position: relative;
+    }
+
+    .modal-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 18px;
+    }
+
+    .modal-tag {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--color-tag-text);
+      background: var(--color-tag-bg);
+      padding: 3px 10px;
+      border-radius: 100px;
+      border: 1px solid var(--color-border);
+    }
+
+    /* Modal footer */
+    .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 24px 24px;
+      border-top: 1px solid var(--color-border);
+      flex-wrap: wrap;
+    }
+
+    .btn-copy {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      background: var(--color-accent);
+      border: none;
+      border-radius: var(--radius-md);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      box-shadow: 0 2px 10px rgba(91,76,245,.3);
+    }
+
+    .btn-copy:hover {
+      background: #4a3be3;
+      box-shadow: 0 4px 16px rgba(91,76,245,.4);
+      transform: translateY(-1px);
+    }
+
+    .btn-copy:active { transform: translateY(0); }
+
+    .btn-copy.copied {
+      background: #059669;
+      box-shadow: 0 2px 10px rgba(5,150,105,.3);
+    }
+
+    .btn-close-modal {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      background: var(--color-surface);
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-md);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--color-text-2);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .btn-close-modal:hover {
+      background: var(--color-bg);
+      border-color: var(--color-border-hover);
+      color: var(--color-text-1);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       ROLE COLOUR HELPER
+    ═══════════════════════════════════════════════════════════════════════ */
+    .role-pill-pm   { background: var(--role-pm);    color: var(--role-pm-text);    }
+    .role-pill-ba   { background: var(--role-ba);    color: var(--role-ba-text);    }
+    .role-pill-ops  { background: var(--role-ops);   color: var(--role-ops-text);   }
+    .role-pill-hr   { background: var(--role-hr);    color: var(--role-hr-text);    }
+    .role-pill-sales{ background: var(--role-sales); color: var(--role-sales-text); }
+    .role-pill-mkt  { background: var(--role-mkt);   color: var(--role-mkt-text);   }
+    .role-pill-fin  { background: var(--role-fin);   color: var(--role-fin-text);   }
+    .role-pill-cs   { background: var(--role-cs);    color: var(--role-cs-text);    }
+    .role-pill-exec { background: var(--role-exec);  color: var(--role-exec-text);  }
+    .role-pill-res  { background: var(--role-res);   color: var(--role-res-text);   }
+    .role-pill-pjm  { background: var(--role-pjm);   color: var(--role-pjm-text);   }
+    .role-pill-dev  { background: var(--role-dev);   color: var(--role-dev-text);   }
+    .role-pill-dvo  { background: var(--role-dvo);   color: var(--role-dvo-text);   }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════════════════════════════════════════════ */
+    @media (max-width: 720px) {
+      .site-header { padding: 0 20px; }
+      .hero, .controls, .results-bar, .card-grid { padding-left: 20px; padding-right: 20px; }
+      .hero { padding-top: 36px; padding-bottom: 24px; }
+      .modal-overlay { padding: 16px; }
+      .modal-footer { flex-direction: column-reverse; }
+      .btn-copy, .btn-close-modal { width: 100%; justify-content: center; }
+    }
+
+    @media (max-width: 480px) {
+      .card-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       SCROLL ANIMATIONS
+    ═══════════════════════════════════════════════════════════════════════ */
+    .card {
+      animation: cardFadeIn 0.4s ease both;
+    }
+
+    @keyframes cardFadeIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       HEADER
+  ═══════════════════════════════════════════════════════════════════════ -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo-group">
+        <div class="logo-mark">CW</div>
+        <span class="logo-text">ClawWorker</span>
+        <span class="logo-badge">Ideas Library</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       HERO
+  ═══════════════════════════════════════════════════════════════════════ -->
+  <section class="hero">
+    <div class="hero-eyebrow">
+      <span class="hero-eyebrow-dot"></span>
+      Explore &amp; Get Inspired
+    </div>
+    <h1 class="hero-title">
+      Your <span>AI use case</span><br />ideas, ready to launch.
+    </h1>
+    <p class="hero-subtitle">
+      Browse curated prompts for every role. Click any card to copy a starter prompt and get started instantly.
+    </p>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       CONTROLS
+  ═══════════════════════════════════════════════════════════════════════ -->
+  <section class="controls">
+
+    <!-- Search -->
+    <div class="search-wrap">
+      <span class="search-icon">
+        <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="9" r="6"/><path d="m15 15 4 4"/>
+        </svg>
+      </span>
+      <input
+        type="text"
+        id="searchInput"
+        class="search-input"
+        placeholder="Search by title, keyword, or tag…"
+        autocomplete="off"
+      />
+      <button class="search-clear" id="searchClear" title="Clear search" aria-label="Clear search">✕</button>
+    </div>
+
+    <!-- Role filter buttons -->
+    <div class="filter-group-label">Filter by Role</div>
+    <div class="role-filters" id="roleFilters">
+      <!-- populated by JS -->
+    </div>
+
+
+  </section>
+
+  <!-- Results bar -->
+  <div class="results-bar">
+    <p class="results-count" id="resultsCount"></p>
+    <button class="clear-filters-btn" id="clearAll">Clear all filters</button>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       CARD GRID
+  ═══════════════════════════════════════════════════════════════════════ -->
+  <main class="card-grid" id="cardGrid" aria-live="polite">
+    <!-- populated by JS -->
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       MODAL
+  ═══════════════════════════════════════════════════════════════════════ -->
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal" id="modal">
+      <div class="modal-topbar">
+        <div class="modal-meta">
+          <span class="modal-role-pill" id="modalRolePill"></span>
+          <span class="modal-category" id="modalCategory"></span>
+        </div>
+        <button class="modal-close" id="modalClose" aria-label="Close">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <path d="M1 1l12 12M13 1L1 13"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <p class="modal-summary" id="modalSummary"></p>
+        <hr class="modal-divider" />
+        <div class="modal-prompt-label">
+          <span class="modal-prompt-label-dot"></span>
+          Starter Prompt
+        </div>
+        <div class="modal-prompt-box" id="modalPrompt"></div>
+        <div class="modal-tags" id="modalTags"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-close-modal" id="modalCloseBottom">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M1 1l12 12M13 1L1 13"/>
+          </svg>
+          Close
+        </button>
+        <button class="btn-copy" id="copyPromptBtn">
+          <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="8" y="8" width="10" height="10" rx="2"/><path d="M4 12H3a1 1 0 01-1-1V3a1 1 0 011-1h8a1 1 0 011 1v1"/>
+          </svg>
+          Copy Prompt
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       DATA & JAVASCRIPT
+       ─ To replace the use case data, update the USE_CASES array below.
+       ─ Each object must have: id, title, role, category, short_summary,
+         starter_prompt, tags[]
+  ═══════════════════════════════════════════════════════════════════════ -->
+  <script>
+    /* ───────────────────────────────────────────────────────────────────────
+       USE CASE DATA
+       Replace or extend this array to update the Ideas Library.
+    ─────────────────────────────────────────────────────────────────────── */
+    const USE_CASES = [
+      // ── Product Manager ──────────────────────────────────────────────────
+      {
+        id: "pm_prd",
+        title: "Write a Product Requirements Document",
+        role: "Product Manager",
+        category: "Documentation",
+        short_summary: "Generate a full PRD from a feature idea — including goals, user stories, success metrics, and edge cases.",
+        starter_prompt: "I need to write a Product Requirements Document for the following feature: [feature name and brief description]. The target users are [user segment]. Please create a full PRD including: problem statement, goals, non-goals, user stories, functional requirements, success metrics, and open questions.",
+        tags: ["PRD", "requirements", "user stories", "documentation"]
+      },
+      {
+        id: "pm_prioritize",
+        title: "Prioritize Feature Backlog with RICE",
+        role: "Product Manager",
+        category: "Planning",
+        short_summary: "Score and rank backlog items using the RICE framework with reasoned estimates.",
+        starter_prompt: "Here is my current feature backlog: [paste list]. Please score and rank each item using the RICE framework (Reach, Impact, Confidence, Effort). For each item, estimate a relative score and explain your reasoning. Output a ranked table with a short recommendation.",
+        tags: ["backlog", "prioritization", "RICE", "roadmap"]
+      },
+      {
+        id: "pm_customer_feedback",
+        title: "Analyze Customer Feedback for Product Insights",
+        role: "Product Manager",
+        category: "Customer Insights",
+        short_summary: "Cluster raw customer feedback into themes, pain points, and actionable product recommendations.",
+        starter_prompt: "Here is a batch of customer feedback responses: [paste feedback]. Please analyze and group this feedback into themes. For each theme: name it, summarize the core pain point, estimate frequency, and suggest one potential product action we could take.",
+        tags: ["feedback", "themes", "voice of customer", "product insights"]
+      },
+      {
+        id: "pm_release_notes",
+        title: "Draft Release Notes",
+        role: "Product Manager",
+        category: "Communication",
+        short_summary: "Convert a list of shipped changes into clear, user-friendly release notes for different audiences.",
+        starter_prompt: "Here is a list of changes shipped in our latest release: [paste changelog or ticket list]. Write release notes in two versions: (1) a concise user-facing version for an in-app banner, and (2) a detailed version for our help center. Use plain language and focus on user benefit.",
+        tags: ["release notes", "changelog", "communication", "writing"]
+      },
+      {
+        id: "pm_gtm",
+        title: "Build a Go-to-Market Plan Outline",
+        role: "Product Manager",
+        category: "Strategy",
+        short_summary: "Create a structured GTM plan for a new feature launch, covering positioning, audience, channels, and KPIs.",
+        starter_prompt: "I am launching [product/feature name] targeted at [audience]. Our key differentiator is [value prop]. Please create a go-to-market plan outline covering: positioning statement, target segments, key messages, recommended channels, launch timeline milestones, and KPIs to track success.",
+        tags: ["GTM", "launch", "strategy", "positioning"]
+      },
+      {
+        id: "pm_okr",
+        title: "Draft Product OKRs",
+        role: "Product Manager",
+        category: "Planning",
+        short_summary: "Translate a product strategy narrative into well-formed Objectives and Key Results.",
+        starter_prompt: "Our product strategy for next quarter focuses on [strategic theme]. Please draft 2–3 Objectives with 3 Key Results each. Key Results should be measurable and outcome-focused, not task-based.",
+        tags: ["OKR", "planning", "goals", "quarterly", "strategy"]
+      },
+
+      // ── Business Analyst ─────────────────────────────────────────────────
+      {
+        id: "ba_brd",
+        title: "Write a Business Requirements Document",
+        role: "Business Analyst",
+        category: "Documentation",
+        short_summary: "Produce a structured BRD from stakeholder notes, capturing business needs, scope, and constraints.",
+        starter_prompt: "Based on the following stakeholder notes: [paste notes], please write a Business Requirements Document including: executive summary, business objectives, scope (in/out), stakeholder list, functional and non-functional requirements, assumptions, and constraints.",
+        tags: ["BRD", "requirements", "documentation", "stakeholders"]
+      },
+      {
+        id: "ba_gap_analysis",
+        title: "Perform a Gap Analysis",
+        role: "Business Analyst",
+        category: "Analysis",
+        short_summary: "Compare current state vs. desired future state to identify process, capability, or system gaps.",
+        starter_prompt: "I need to perform a gap analysis for [process or system name]. Current state: [describe]. Desired future state: [describe]. Please identify the key gaps, categorize them (process / technology / people / data), and suggest high-level actions to close each gap.",
+        tags: ["gap analysis", "process improvement", "current state", "future state"]
+      },
+      {
+        id: "ba_business_case",
+        title: "Write a Business Case",
+        role: "Business Analyst",
+        category: "Strategy",
+        short_summary: "Structure a compelling business case including problem, options, costs, benefits, and recommendation.",
+        starter_prompt: "I need to write a business case for [initiative name]. The problem: [problem statement]. Options: [list options]. Cost and benefit data: [paste data]. Please write a formal business case with: executive summary, options analysis, cost-benefit summary, risks, and recommended option.",
+        tags: ["business case", "ROI", "justification", "decision support"]
+      },
+      {
+        id: "ba_kpi_summary",
+        title: "Summarize KPI Performance for a Business Review",
+        role: "Business Analyst",
+        category: "Reporting",
+        short_summary: "Interpret raw KPI data and generate a narrative explaining trends, anomalies, and implications.",
+        starter_prompt: "Here is KPI data for [business unit / process] for [time period]: [paste data]. Write a business review summary that highlights significant trends, calls out off-target metrics, provides likely explanations, and suggests areas for further investigation.",
+        tags: ["KPI", "reporting", "performance", "business review"]
+      },
+      {
+        id: "ba_interview_prep",
+        title: "Prepare Stakeholder Interview Questions",
+        role: "Business Analyst",
+        category: "Meeting Preparation",
+        short_summary: "Generate a structured question set for a discovery or requirements-gathering interview.",
+        starter_prompt: "I am conducting a requirements-gathering interview with [role] regarding [project/initiative]. The goal is to [objective]. Generate 15–20 structured interview questions covering: current state, pain points, priorities, success criteria, and constraints. Include a mix of open and clarifying questions.",
+        tags: ["interview", "discovery", "requirements", "stakeholder"]
+      },
+
+      // ── Project Manager ───────────────────────────────────────────────────
+      {
+        id: "pjm_charter",
+        title: "Write a Project Charter",
+        role: "Project Manager",
+        category: "Documentation",
+        short_summary: "Generate a project charter that formally authorizes a project and defines scope, objectives, and stakeholders.",
+        starter_prompt: "I need to write a project charter for [project name]. Business problem: [describe]. Key stakeholders: [list]. Timeline: [dates]. Please produce a project charter including: purpose, objectives, scope, deliverables, milestones, budget summary, risks, and stakeholder register.",
+        tags: ["project charter", "scope", "documentation", "initiation"]
+      },
+      {
+        id: "pjm_risk_register",
+        title: "Build a Project Risk Register",
+        role: "Project Manager",
+        category: "Planning",
+        short_summary: "Identify, assess, and document project risks with likelihood, impact scores, and mitigation strategies.",
+        starter_prompt: "I am managing a project to [description]. Key activities include: [list]. Please help me build a risk register by identifying the top 10–15 risks, rating each by likelihood and impact (High/Medium/Low), calculating a risk score, and suggesting mitigation and contingency actions for each.",
+        tags: ["risk", "risk register", "mitigation", "project management"]
+      },
+      {
+        id: "pjm_status_report",
+        title: "Generate a Weekly Project Status Report",
+        role: "Project Manager",
+        category: "Reporting",
+        short_summary: "Convert project notes into a polished status report with RAG status, milestones, and risks.",
+        starter_prompt: "Here are my raw notes from this week on [project name]: [paste notes]. Please convert these into a formal weekly status report including: overall RAG status (Red/Amber/Green), summary of progress, completed milestones, upcoming milestones, issues and risks, and decisions needed.",
+        tags: ["status report", "RAG", "project update", "reporting"]
+      },
+
+      // ── Operations ───────────────────────────────────────────────────────
+      {
+        id: "ops_sop",
+        title: "Write a Standard Operating Procedure",
+        role: "Operations",
+        category: "Documentation",
+        short_summary: "Turn process notes into a clear, step-by-step SOP with roles, tools, and decision logic.",
+        starter_prompt: "I need to document an SOP for [process name]. Here are my notes: [paste notes]. Please write a Standard Operating Procedure including: purpose, scope, roles and responsibilities, required tools/systems, step-by-step instructions, decision points, exception handling, and a revision history placeholder.",
+        tags: ["SOP", "process", "documentation", "compliance"]
+      },
+      {
+        id: "ops_incident_report",
+        title: "Write an Incident Report",
+        role: "Operations",
+        category: "Reporting",
+        short_summary: "Convert incident notes into a structured post-incident report with timeline, root cause, and action items.",
+        starter_prompt: "We experienced an operational incident on [date] involving [brief description]. Raw notes: [paste notes]. Please write a structured incident report including: incident summary, timeline, root cause analysis, immediate actions taken, impact summary, corrective actions, and preventive measures.",
+        tags: ["incident report", "post-mortem", "root cause", "operations"]
+      },
+      {
+        id: "ops_automation",
+        title: "Identify Workflow Automation Opportunities",
+        role: "Operations",
+        category: "Operations",
+        short_summary: "Audit a process description and surface repetitive or rule-based steps that are candidates for automation.",
+        starter_prompt: "Here is our current [process name] workflow: [paste steps]. Please identify: (1) repetitive, rule-based steps, (2) manual data transfer between systems, (3) approval or notification steps that could be automated, and (4) a priority order based on effort vs. impact.",
+        tags: ["automation", "workflow", "efficiency", "process improvement"]
+      },
+      {
+        id: "ops_vendor_eval",
+        title: "Build a Vendor Evaluation Scorecard",
+        role: "Operations",
+        category: "Analysis",
+        short_summary: "Create a weighted scoring framework to evaluate and compare vendors against defined criteria.",
+        starter_prompt: "We are evaluating vendors for [category]. Key criteria: [list]. Shortlisted vendors: [list]. Please create a weighted evaluation scorecard, suggest weightings for each criterion, and score each vendor based on available public information.",
+        tags: ["vendor", "evaluation", "procurement", "decision making"]
+      },
+
+      // ── HR ────────────────────────────────────────────────────────────────
+      {
+        id: "hr_job_description",
+        title: "Write a Job Description",
+        role: "HR",
+        category: "Documentation",
+        short_summary: "Create a compelling, inclusive job description from a hiring brief or bullet-point list.",
+        starter_prompt: "I need to write a job description for a [job title] role. Team: [team]. Key responsibilities: [list]. Required skills: [list]. Nice-to-have: [list]. Seniority: [level]. Please write a polished JD with: role summary, responsibilities, requirements, preferred qualifications, and a short company blurb. Use inclusive language.",
+        tags: ["job description", "recruiting", "hiring", "talent"]
+      },
+      {
+        id: "hr_onboarding",
+        title: "Build a 30-60-90 Day Onboarding Plan",
+        role: "HR",
+        category: "Planning",
+        short_summary: "Create a structured onboarding plan covering milestones, meetings, and learning goals by phase.",
+        starter_prompt: "I am onboarding a new [job title] joining [team name]. Key responsibilities: [list]. Please create a 30-60-90 day onboarding plan with milestones for each phase: what they should learn, who they should meet, what they should deliver, and what success looks like by day 90.",
+        tags: ["onboarding", "new hire", "30-60-90", "planning"]
+      },
+      {
+        id: "hr_performance_review",
+        title: "Write a Performance Review",
+        role: "HR",
+        category: "Documentation",
+        short_summary: "Draft a balanced, constructive performance review narrative from manager notes and accomplishments.",
+        starter_prompt: "I need to write a performance review for [employee role]. Key accomplishments: [list]. Areas for improvement: [list]. Rating: [rating]. Please draft a professional performance review (250–400 words) that is balanced, specific, and constructive. Avoid vague praise. Frame development areas supportively.",
+        tags: ["performance review", "feedback", "talent management", "HR"]
+      },
+      {
+        id: "hr_survey_analysis",
+        title: "Analyze Employee Survey Results",
+        role: "HR",
+        category: "Analysis",
+        short_summary: "Summarize open-ended employee survey responses into themes and sentiment with actionable takeaways.",
+        starter_prompt: "Here are open-ended responses from our employee engagement survey: [paste responses]. Please: (1) identify top recurring themes (positive and negative), (2) summarize overall sentiment, (3) highlight any urgent concerns, and (4) suggest 3–5 concrete actions leadership could take in response.",
+        tags: ["employee survey", "engagement", "analysis", "culture"]
+      },
+
+      // ── Sales ─────────────────────────────────────────────────────────────
+      {
+        id: "sales_prospect_research",
+        title: "Research a Sales Prospect",
+        role: "Sales",
+        category: "Research",
+        short_summary: "Compile a prospect profile with company background, pain points, and personalization angles for outreach.",
+        starter_prompt: "I am preparing to reach out to [prospect company] in the [industry] sector. Targeting [prospect's role]. Please build a prospect profile including: company overview, likely business priorities, potential pain points relevant to [your product area], and 2–3 personalization angles for outreach.",
+        tags: ["prospect research", "personalization", "outreach", "pipeline"]
+      },
+      {
+        id: "sales_cold_email",
+        title: "Write a Cold Outreach Email",
+        role: "Sales",
+        category: "Communication",
+        short_summary: "Draft a personalized, concise cold email that leads with value and drives a specific call to action.",
+        starter_prompt: "I want to send a cold email to [prospect name], [title] at [company]. Their likely pain point is [pain point]. Our solution helps with [value prop]. Please write a cold email that: opens with a personalized observation, clearly states the value in one sentence, includes a low-friction CTA, and is under 150 words.",
+        tags: ["cold email", "outreach", "copywriting", "prospecting"]
+      },
+      {
+        id: "sales_objections",
+        title: "Prepare Objection Handling Responses",
+        role: "Sales",
+        category: "Meeting Preparation",
+        short_summary: "Generate confident, empathetic responses to your most common sales objections.",
+        starter_prompt: "I sell [product/service]. Common objections I hear: (1) [objection 1], (2) [objection 2], (3) [objection 3]. Write a response for each that: acknowledges the concern, reframes it constructively, provides a compelling counter-point, and suggests a next step.",
+        tags: ["objection handling", "negotiation", "preparation", "communication"]
+      },
+      {
+        id: "sales_crm_notes",
+        title: "Summarize CRM Notes After a Sales Call",
+        role: "Sales",
+        category: "Productivity",
+        short_summary: "Turn raw call notes into a structured CRM entry with next steps, key insights, and follow-up actions.",
+        starter_prompt: "Here are my raw notes from a sales call with [prospect] at [company]: [paste notes]. Please rewrite as a structured CRM entry: call summary (2–3 sentences), key pain points mentioned, objections raised, agreed next steps, and a suggested follow-up email subject line.",
+        tags: ["CRM", "call summary", "follow-up", "productivity"]
+      },
+
+      // ── Marketing ─────────────────────────────────────────────────────────
+      {
+        id: "mkt_content_calendar",
+        title: "Build a Monthly Content Calendar",
+        role: "Marketing",
+        category: "Planning",
+        short_summary: "Generate a month's content ideas across channels with themes, formats, and target audiences.",
+        starter_prompt: "I need a content calendar for [month/quarter] for [company] in the [industry] space. Target audience: [describe]. Key themes: [themes]. Channels: [list]. Please create a content calendar with post ideas, content type, channel, target audience, and a draft headline or hook for each.",
+        tags: ["content calendar", "planning", "social media", "content strategy"]
+      },
+      {
+        id: "mkt_blog_post",
+        title: "Draft a Blog Post",
+        role: "Marketing",
+        category: "Communication",
+        short_summary: "Write a well-structured, SEO-friendly blog post from a topic brief.",
+        starter_prompt: "Please write a blog post on: '[topic]'. Target audience: [describe]. Length: [word count]. Tone: [professional/conversational]. Include: an engaging hook intro, 3–5 sections with headers, practical examples, and a conclusion with a CTA. Target keyword: [keyword].",
+        tags: ["blog", "SEO", "writing", "content marketing"]
+      },
+      {
+        id: "mkt_positioning",
+        title: "Develop Competitive Positioning",
+        role: "Marketing",
+        category: "Strategy",
+        short_summary: "Analyze competitors and craft a differentiated positioning statement and messaging hierarchy.",
+        starter_prompt: "I need competitive positioning for [product]. Main competitors: [list]. Our strengths vs. competitors: [list]. Target buyer: [describe]. Please: (1) summarize each competitor's positioning, (2) identify white space, (3) draft a positioning statement, and (4) suggest a messaging hierarchy.",
+        tags: ["positioning", "competitive", "messaging", "strategy"]
+      },
+      {
+        id: "mkt_social_copy",
+        title: "Write Social Media Post Copy",
+        role: "Marketing",
+        category: "Communication",
+        short_summary: "Generate platform-appropriate social media copy in multiple variations for an announcement or campaign.",
+        starter_prompt: "I need social copy to promote [content/announcement]. Key message: [message]. Please write 3 variations each for: LinkedIn (professional, ~150 words), X/Twitter (under 280 characters), and a company newsletter version. Include hashtag suggestions for each.",
+        tags: ["social media", "copywriting", "LinkedIn", "content"]
+      },
+
+      // ── Finance ───────────────────────────────────────────────────────────
+      {
+        id: "fin_variance_analysis",
+        title: "Write a Budget Variance Analysis Narrative",
+        role: "Finance",
+        category: "Reporting",
+        short_summary: "Convert budget vs. actual data into a readable narrative explanation of variances for management.",
+        starter_prompt: "Here is our budget vs. actual data for [department/period]: [paste table]. Please write a variance analysis narrative that: explains major favorable and unfavorable variances, provides likely causes, assesses whether variances are one-time or recurring, and recommends corrective actions.",
+        tags: ["variance analysis", "budget", "reporting", "management"]
+      },
+      {
+        id: "fin_financial_summary",
+        title: "Summarize Financial Results for Leadership",
+        role: "Finance",
+        category: "Reporting",
+        short_summary: "Produce an executive-ready financial summary from raw financial statements or data.",
+        starter_prompt: "Here are our financial results for [period]: [paste P&L / key metrics]. Please write an executive financial summary covering: revenue performance vs. plan, key cost drivers, EBITDA/margin summary, cash position highlights, and 2–3 forward-looking commentary points. Use plain language for a leadership audience.",
+        tags: ["financial summary", "P&L", "executive", "reporting"]
+      },
+      {
+        id: "fin_cost_benefit",
+        title: "Structure a Cost-Benefit Analysis",
+        role: "Finance",
+        category: "Analysis",
+        short_summary: "Organize costs and benefits for an investment decision into a structured CBA with payback period.",
+        starter_prompt: "I need a cost-benefit analysis for [decision/initiative]. Known costs: [list]. Expected benefits: [list]. Time horizon: [period]. Please structure a CBA covering: direct and indirect costs, tangible and intangible benefits, payback period calculation, risk-adjusted considerations, and a recommendation.",
+        tags: ["cost benefit", "CBA", "investment", "decision making"]
+      },
+      {
+        id: "fin_forecast",
+        title: "Write Financial Forecast Commentary",
+        role: "Finance",
+        category: "Reporting",
+        short_summary: "Generate a clear narrative to accompany a financial forecast, explaining assumptions and key risks.",
+        starter_prompt: "Here is our financial forecast for [period]: [paste data]. Key assumptions: [list]. Please write a forecast commentary (200–300 words) that: explains key revenue and cost assumptions, highlights upside and downside risks, and notes sensitivities.",
+        tags: ["forecast", "FP&A", "commentary", "finance"]
+      },
+
+      // ── Customer Support ──────────────────────────────────────────────────
+      {
+        id: "cs_templates",
+        title: "Create Customer Response Templates",
+        role: "Customer Support",
+        category: "Documentation",
+        short_summary: "Write a library of reusable, on-brand response templates for the most common support scenarios.",
+        starter_prompt: "I need response templates for our support team. Most common ticket types: [list e.g., billing questions, bug reports, cancellations]. Write a polished, empathetic template for each. Each should: acknowledge the customer, address the issue, provide the resolution or next step, and close warmly.",
+        tags: ["templates", "customer support", "communication", "efficiency"]
+      },
+      {
+        id: "cs_csat_analysis",
+        title: "Analyze CSAT Survey Feedback",
+        role: "Customer Support",
+        category: "Analysis",
+        short_summary: "Summarize customer satisfaction results and identify root causes behind low scores.",
+        starter_prompt: "Here are our CSAT survey results and comments for [period]: [paste scores and comments]. Please: (1) summarize the overall score and trend, (2) identify top themes in negative feedback, (3) identify strengths, (4) flag any responses requiring urgent follow-up, and (5) suggest 3 concrete improvements.",
+        tags: ["CSAT", "customer satisfaction", "analysis", "feedback"]
+      },
+      {
+        id: "cs_faq",
+        title: "Create or Update a Support FAQ",
+        role: "Customer Support",
+        category: "Documentation",
+        short_summary: "Build or refresh a customer-facing FAQ based on common support tickets and product knowledge.",
+        starter_prompt: "Based on these common support questions and product info: [paste questions + product info], please create a customer-facing FAQ. For each question: write a clear, concise answer in plain language, add relevant steps, and organize into logical categories. Keep answers under 150 words each.",
+        tags: ["FAQ", "self-service", "knowledge base", "support"]
+      },
+
+      // ── Executive / Leadership ────────────────────────────────────────────
+      {
+        id: "exec_board_presentation",
+        title: "Prepare a Board Presentation Outline",
+        role: "Executive / Leadership",
+        category: "Communication",
+        short_summary: "Structure a compelling board presentation covering business performance, strategy, and key decisions needed.",
+        starter_prompt: "I need to prepare a board presentation for [company/division]. Topics to cover: [list]. Data available: [list]. The board is primarily interested in [e.g., financial performance / strategic direction]. Create a slide-by-slide outline for a 20-minute presentation with: slide title, key message, supporting data, and decisions needed.",
+        tags: ["board", "presentation", "governance", "strategy", "executive"]
+      },
+      {
+        id: "exec_all_hands",
+        title: "Prepare an All-Hands Meeting",
+        role: "Executive / Leadership",
+        category: "Meeting Preparation",
+        short_summary: "Structure and draft talking points for a company or team all-hands with updates and strategic context.",
+        starter_prompt: "I am preparing an all-hands meeting for [company/team]. Topics: [list]. Desired tone: [inspiring/transparent/focused]. Please create: a structured agenda with time allocations, key talking points for each section, and 2–3 ways to close that leave employees energized and clear on priorities.",
+        tags: ["all-hands", "communication", "leadership", "meeting"]
+      },
+      {
+        id: "exec_decision_memo",
+        title: "Write a Decision Memo",
+        role: "Executive / Leadership",
+        category: "Documentation",
+        short_summary: "Document a strategic decision with context, options, recommendation, and rationale for the record.",
+        starter_prompt: "I need to write a decision memo for [decision topic]. Context: [background]. Options considered: [list with pros/cons]. Recommended decision: [recommendation]. Please structure as a clear, concise decision memo with: problem statement, options analysis, recommendation, rationale, risks, and next steps.",
+        tags: ["decision memo", "documentation", "governance", "leadership"]
+      },
+
+      // ── Research ──────────────────────────────────────────────────────────
+      {
+        id: "res_literature_review",
+        title: "Synthesize a Literature Review",
+        role: "Research",
+        category: "Research",
+        short_summary: "Summarize and synthesize key findings from multiple sources into a coherent, structured narrative.",
+        starter_prompt: "I have reviewed the following sources on [topic]: [paste abstracts/excerpts]. Please synthesize these into a structured literature review covering: key themes and findings, areas of consensus, points of contradiction, gaps in current research, and implications for [your context].",
+        tags: ["literature review", "synthesis", "analysis", "knowledge management"]
+      },
+      {
+        id: "res_trend_analysis",
+        title: "Analyze Trends in a Domain",
+        role: "Research",
+        category: "Analysis",
+        short_summary: "Identify and explain major emerging trends in a domain with evidence and business implications.",
+        starter_prompt: "Please conduct a trend analysis for [domain/industry]. Based on publicly available information, identify the top 5–7 significant trends. For each: describe what it is, explain what is driving it, note who is most affected, and suggest what it means for businesses in this space.",
+        tags: ["trend analysis", "industry", "foresight", "strategy"]
+      },
+      {
+        id: "res_survey_design",
+        title: "Design a Research Survey",
+        role: "Research",
+        category: "Research",
+        short_summary: "Create a well-structured survey with clear questions, balanced scales, and logical flow.",
+        starter_prompt: "I want to design a survey to [research objective]. Target respondents: [describe]. Desired completion time: [minutes]. Please draft a survey with: a clear intro, 10–15 questions using a mix of Likert scale, multiple choice, and 1–2 open-ended questions. Include question logic notes where applicable.",
+        tags: ["survey", "research design", "questionnaire", "data collection"]
+      },
+
+      // ── Development ───────────────────────────────────────────────────────
+      {
+        id: "dev_share_team_skill",
+        title: "Share a Reusable Prompt as a Team Skill",
+        role: "Development",
+        category: "Productivity",
+        short_summary: "Package a prompt you've refined into a named team skill so other developers and projects can reuse it instantly from ClawWorker.",
+        starter_prompt: "I have a prompt I use regularly for [task, e.g., generating unit tests / writing API docs / reviewing PRs]. I want to turn it into a reusable team skill in ClawWorker. Please help me: (1) give it a clear, searchable name and description, (2) generalize the prompt so it works across different projects with placeholders, (3) add usage notes explaining when to use it and what inputs are needed, and (4) suggest 3–5 tags that will help teammates discover it.",
+        tags: ["team skill", "reusability", "knowledge sharing", "prompt engineering", "developer workflow"]
+      },
+      {
+        id: "dev_opencode_feature",
+        title: "Implement a Feature End-to-End via OpenCode CLI",
+        role: "Development",
+        category: "Operations",
+        short_summary: "Use ClawWorker through the OpenCode CLI to implement a feature autonomously — from understanding requirements to writing code, running tests, and committing to Git.",
+        starter_prompt: "I want to implement the following feature using ClawWorker via the OpenCode CLI: [describe the feature]. The relevant codebase context is: [describe the project, language, framework]. Please: (1) break the implementation into clear steps, (2) write the code changes needed, (3) suggest the test cases to verify it works, and (4) draft the Git commit message following [our commit convention, e.g., Conventional Commits]. I will review, pull, and test locally before merging.",
+        tags: ["OpenCode CLI", "feature development", "automation", "git", "end-to-end"]
+      },
+      {
+        id: "dev_codebase_change",
+        title: "Make a Targeted Change to an Existing Codebase",
+        role: "Development",
+        category: "Operations",
+        short_summary: "Describe a change needed in your codebase and let ClawWorker plan the edit, write the code, and prepare it for local review.",
+        starter_prompt: "I need to make the following change to our existing codebase: [describe the change, e.g., refactor the auth middleware to support OAuth 2.0, add pagination to the /users endpoint]. The current implementation looks like this: [paste relevant code or describe the structure]. Please: (1) explain your approach, (2) write the updated code, (3) highlight any side effects or files that will need updating, and (4) write the Git commit message.",
+        tags: ["codebase", "refactoring", "code change", "OpenCode CLI", "developer workflow"]
+      },
+      {
+        id: "dev_unit_tests",
+        title: "Generate Unit Tests for a Module",
+        role: "Development",
+        category: "Documentation",
+        short_summary: "Write comprehensive unit tests for a given function or module, covering happy paths, edge cases, and error conditions.",
+        starter_prompt: "Please write unit tests for the following code: [paste the function/module]. Language and test framework: [e.g., Go with testing, TypeScript with Jest, Python with pytest]. Please cover: (1) happy path scenarios, (2) edge cases and boundary values, (3) error and failure conditions, and (4) any mocking needed for external dependencies. Include comments explaining what each test group is validating.",
+        tags: ["unit tests", "testing", "quality", "test coverage", "developer workflow"]
+      },
+      {
+        id: "dev_pr_review_summary",
+        title: "Summarize a Pull Request for Code Review",
+        role: "Development",
+        category: "Communication",
+        short_summary: "Generate a clear PR description and review summary to help teammates understand what changed and why.",
+        starter_prompt: "Here is the diff / list of changes for this pull request: [paste diff or describe changes]. The context is: [describe the feature or bug being addressed]. Please: (1) write a PR title and description using [our format, e.g., Conventional Commits / GitHub template], (2) summarize what changed and why, (3) highlight any areas that reviewers should pay close attention to, and (4) list any known limitations or follow-up tasks.",
+        tags: ["pull request", "code review", "communication", "documentation", "git"]
+      },
+      {
+        id: "dev_api_documentation",
+        title: "Generate API or Module Documentation",
+        role: "Development",
+        category: "Documentation",
+        short_summary: "Produce clear, structured documentation for an API endpoint or code module from its implementation.",
+        starter_prompt: "Please generate documentation for the following API / module: [paste code or describe the endpoint]. Please produce: (1) a plain-language description of what it does, (2) parameters / inputs with types and descriptions, (3) response format and example, (4) error codes and their meaning, and (5) a usage example. Format it as [Markdown / OpenAPI / JSDoc / Go doc comments].",
+        tags: ["API docs", "documentation", "developer", "OpenAPI", "code quality"]
+      },
+      {
+        id: "dev_debug_error",
+        title: "Debug an Error with Context",
+        role: "Development",
+        category: "Analysis",
+        short_summary: "Paste an error message and relevant code to get a structured root cause analysis and fix suggestion.",
+        starter_prompt: "I am getting the following error: [paste full error message and stack trace]. The code where this occurs is: [paste relevant code snippet]. The environment is: [language, version, framework, OS]. Please: (1) explain what is causing this error, (2) identify the root cause in my code, (3) suggest the fix with corrected code, and (4) note any other related issues I should watch out for.",
+        tags: ["debugging", "error", "root cause", "developer workflow", "troubleshooting"]
+      },
+      {
+        id: "dev_tech_design_doc",
+        title: "Draft a Technical Design Document",
+        role: "Development",
+        category: "Documentation",
+        short_summary: "Create a structured technical design doc for a new feature, system, or architectural change.",
+        starter_prompt: "I need to write a technical design document for: [feature or system name]. The problem it solves: [describe]. The proposed approach: [describe at a high level]. Tech stack: [list]. Please produce a technical design document covering: problem statement, goals and non-goals, proposed solution with architecture overview, data model changes, API design, dependencies, risks and open questions, and an implementation plan.",
+        tags: ["tech design", "architecture", "RFC", "documentation", "planning"]
+      },
+
+      // ── DevOps ────────────────────────────────────────────────────────────
+      {
+        id: "dvo_security_digest",
+        title: "Generate a Security Vulnerability Digest",
+        role: "DevOps",
+        category: "Research",
+        short_summary: "Stay current on CVEs and security advisories relevant to your stack without monitoring multiple news channels manually.",
+        starter_prompt: "I need to stay up to date on security vulnerabilities relevant to our stack. Our technology stack includes: [list, e.g., Go 1.22, Node 20, PostgreSQL 15, Kubernetes 1.29, AWS]. Please: (1) summarize recently disclosed CVEs or advisories affecting these technologies, (2) rate each by severity (Critical / High / Medium), (3) describe the impact and affected versions, and (4) suggest the remediation or patch action for each.",
+        tags: ["security", "CVE", "vulnerabilities", "DevOps", "monitoring"]
+      },
+      {
+        id: "dvo_cloud_usage_report",
+        title: "Analyze Cloud Console Usage and Costs",
+        role: "DevOps",
+        category: "Reporting",
+        short_summary: "Review cloud resource usage data and produce a structured report with cost drivers, anomalies, and optimization recommendations.",
+        starter_prompt: "Here is our cloud usage and cost data from [Google Cloud / AWS / Azure] for [period]: [paste usage data or metrics export]. Please produce a cloud usage report covering: (1) total spend vs. previous period, (2) top cost drivers by service and resource, (3) any anomalies or unexpected spikes, (4) idle or underutilized resources, and (5) top 3–5 optimization recommendations with estimated savings.",
+        tags: ["cloud", "GCP", "AWS", "cost optimization", "reporting", "DevOps"]
+      },
+      {
+        id: "dvo_infra_health_report",
+        title: "Set Up an Automated Infrastructure Health Report",
+        role: "DevOps",
+        category: "Operations",
+        short_summary: "Design a ClawWorker cron task that periodically checks infrastructure health metrics and delivers a structured report.",
+        starter_prompt: "I want to set up an automated infrastructure health report using ClawWorker on a scheduled cron. Our infrastructure includes: [list services, e.g., GKE cluster, Cloud SQL, Pub/Sub, Cloud Run]. The metrics I want to monitor are: [list, e.g., CPU/memory utilization, error rates, latency, pod restarts]. Please: (1) suggest a report structure and cadence, (2) draft the monitoring prompt that ClawWorker should run on schedule, and (3) define the alert thresholds that should trigger an urgent flag in the report.",
+        tags: ["cron", "automation", "infrastructure", "monitoring", "health report", "DevOps"]
+      },
+      {
+        id: "dvo_backend_service_usage",
+        title: "Review Backend Service Usage and Performance",
+        role: "DevOps",
+        category: "Analysis",
+        short_summary: "Analyze backend service metrics to identify performance bottlenecks, unusual traffic patterns, and capacity risks.",
+        starter_prompt: "Here are the backend service metrics for [service name] over [time period]: [paste metrics — e.g., request rates, error rates, latency p50/p95/p99, DB query times]. Please analyze this data and: (1) identify any performance bottlenecks or degradation trends, (2) flag unusual traffic patterns or error spikes, (3) assess whether current capacity is adequate for projected growth, and (4) recommend specific actions to improve reliability or performance.",
+        tags: ["backend", "performance", "metrics", "analysis", "capacity planning", "DevOps"]
+      },
+      {
+        id: "dvo_incident_runbook",
+        title: "Write an Incident Response Runbook",
+        role: "DevOps",
+        category: "Documentation",
+        short_summary: "Document a step-by-step runbook for responding to a specific type of infrastructure or service incident.",
+        starter_prompt: "I need to write an incident response runbook for: [incident type, e.g., database failover / service outage / memory leak / DDoS]. Our stack: [describe]. On-call team: [describe]. Please produce a runbook covering: (1) detection signals and alert conditions, (2) immediate triage steps, (3) diagnosis checklist with specific commands or checks, (4) resolution steps, (5) escalation path, (6) communication template for stakeholders, and (7) post-incident actions.",
+        tags: ["runbook", "incident response", "on-call", "documentation", "DevOps"]
+      },
+      {
+        id: "dvo_security_posture_review",
+        title: "Review Infrastructure Security Posture",
+        role: "DevOps",
+        category: "Analysis",
+        short_summary: "Audit your infrastructure configuration against security best practices and surface the highest-priority risks.",
+        starter_prompt: "I want to review the security posture of our infrastructure. Here is a description of our setup: [describe, e.g., GKE cluster config, IAM policies, network topology, exposed services]. Please: (1) identify security risks or misconfigurations against best practices (e.g., CIS benchmarks, OWASP), (2) rate each risk by severity, (3) explain the potential impact, and (4) suggest the specific remediation action for each finding.",
+        tags: ["security", "audit", "posture", "infrastructure", "compliance", "DevOps"]
+      },
+      {
+        id: "dvo_cve_deep_dive",
+        title: "Research a Specific CVE or Security Advisory",
+        role: "DevOps",
+        category: "Research",
+        short_summary: "Deep-dive on a specific CVE to understand its impact on your stack, exploitability, and the exact remediation steps.",
+        starter_prompt: "I need to understand [CVE ID, e.g., CVE-2024-XXXXX] and its impact on our environment. Our affected components: [list versions]. Please provide: (1) a plain-language explanation of the vulnerability, (2) CVSS score and exploitability assessment, (3) which of our components are affected and how, (4) whether a public exploit exists, (5) exact remediation steps (patch, workaround, or configuration change), and (6) how to verify the fix was applied.",
+        tags: ["CVE", "security", "vulnerability research", "patching", "DevOps"]
+      },
+      {
+        id: "dvo_deployment_checklist",
+        title: "Generate a Pre-Deployment Checklist",
+        role: "DevOps",
+        category: "Planning",
+        short_summary: "Create a thorough pre-deployment checklist tailored to a specific release to reduce deployment risk.",
+        starter_prompt: "I am preparing to deploy [service/version] to [environment, e.g., production]. The changes in this release include: [describe, e.g., DB schema migration, new API endpoints, dependency upgrades]. Please generate a pre-deployment checklist covering: (1) pre-deploy verification steps, (2) database migration safety checks, (3) rollback plan and trigger conditions, (4) monitoring and alerting checks to have open during deploy, (5) post-deploy validation steps, and (6) stakeholder communication needed.",
+        tags: ["deployment", "checklist", "release", "production", "risk management", "DevOps"]
+      }
+    ];
+
+    /* ───────────────────────────────────────────────────────────────────────
+       ROLE → CSS CLASS + DISPLAY NAME MAP
+    ─────────────────────────────────────────────────────────────────────── */
+    const ROLE_META = {
+      "Product Manager":       { cls: "role-pill-pm",   abbr: "PM"     },
+      "Business Analyst":      { cls: "role-pill-ba",   abbr: "BA"     },
+      "Project Manager":       { cls: "role-pill-pjm",  abbr: "PjM"    },
+      "Operations":            { cls: "role-pill-ops",  abbr: "Ops"    },
+      "HR":                    { cls: "role-pill-hr",   abbr: "HR"     },
+      "Sales":                 { cls: "role-pill-sales",abbr: "Sales"  },
+      "Marketing":             { cls: "role-pill-mkt",  abbr: "Mktg"   },
+      "Finance":               { cls: "role-pill-fin",  abbr: "Fin"    },
+      "Customer Support":      { cls: "role-pill-cs",   abbr: "CS"     },
+      "Executive / Leadership":{ cls: "role-pill-exec", abbr: "Exec"   },
+      "Research":              { cls: "role-pill-res",  abbr: "Rsrch"  },
+      "Development":           { cls: "role-pill-dev",  abbr: "Dev"    },
+      "DevOps":                { cls: "role-pill-dvo",  abbr: "DevOps" },
+    };
+
+    /* ───────────────────────────────────────────────────────────────────────
+       STATE
+    ─────────────────────────────────────────────────────────────────────── */
+    let activeRole    = "All";
+    let searchQuery   = "";
+    let activeUseCase = null;
+
+    /* ───────────────────────────────────────────────────────────────────────
+       DOM REFERENCES
+    ─────────────────────────────────────────────────────────────────────── */
+    const cardGrid        = document.getElementById("cardGrid");
+    const roleFiltersEl   = document.getElementById("roleFilters");
+    const searchInput     = document.getElementById("searchInput");
+    const searchClear     = document.getElementById("searchClear");
+    const resultsCount    = document.getElementById("resultsCount");
+    const clearAllBtn     = document.getElementById("clearAll");
+
+    const modalOverlay    = document.getElementById("modalOverlay");
+    const modal           = document.getElementById("modal");
+    const modalClose      = document.getElementById("modalClose");
+    const modalCloseBot   = document.getElementById("modalCloseBottom");
+    const copyPromptBtn   = document.getElementById("copyPromptBtn");
+
+    /* ───────────────────────────────────────────────────────────────────────
+       BUILD ROLE FILTER BUTTONS
+    ─────────────────────────────────────────────────────────────────────── */
+    function buildRoleFilters() {
+      const roles = ["All", ...Object.keys(ROLE_META)];
+      roleFiltersEl.innerHTML = "";
+      roles.forEach(role => {
+        const btn = document.createElement("button");
+        btn.className = "role-btn" + (role === activeRole ? " active" : "");
+        btn.textContent = role;
+        btn.dataset.role = role;
+        btn.addEventListener("click", () => {
+          activeRole = role;
+          updateAll();
+        });
+        roleFiltersEl.appendChild(btn);
+      });
+    }
+
+    /* ───────────────────────────────────────────────────────────────────────
+       FILTER LOGIC
+    ─────────────────────────────────────────────────────────────────────── */
+    function getFiltered() {
+      const q = searchQuery.toLowerCase().trim();
+      return USE_CASES.filter(uc => {
+        const roleMatch = activeRole === "All" || uc.role === activeRole;
+        const searchMatch = !q ||
+          uc.title.toLowerCase().includes(q) ||
+          uc.short_summary.toLowerCase().includes(q) ||
+          uc.tags.some(t => t.toLowerCase().includes(q)) ||
+          uc.role.toLowerCase().includes(q) ||
+          uc.category.toLowerCase().includes(q);
+        return roleMatch && searchMatch;
+      });
+    }
+
+    /* ───────────────────────────────────────────────────────────────────────
+       RENDER CARDS
+    ─────────────────────────────────────────────────────────────────────── */
+    function renderCards(items) {
+      cardGrid.innerHTML = "";
+
+      if (items.length === 0) {
+        cardGrid.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">🔍</div>
+            <div class="empty-title">No use cases found</div>
+            <div class="empty-sub">Try adjusting your filters or search term.</div>
+          </div>`;
+        return;
+      }
+
+      items.forEach((uc, i) => {
+        const meta = ROLE_META[uc.role] || { cls: "role-pill-exec", abbr: uc.role };
+        const card = document.createElement("div");
+        card.className = "card";
+        card.style.animationDelay = `${Math.min(i * 40, 400)}ms`;
+        card.setAttribute("role", "button");
+        card.setAttribute("tabindex", "0");
+        card.setAttribute("aria-label", `Open use case: ${uc.title}`);
+
+        card.innerHTML = `
+          <div class="card-header">
+            <span class="card-role-pill ${meta.cls}">${uc.role}</span>
+            <span class="card-category">${uc.category}</span>
+          </div>
+          <div class="card-title">${esc(uc.title)}</div>
+          <div class="card-summary">${esc(uc.short_summary)}</div>
+          <div class="card-tags">
+            ${uc.tags.map(t => `<span class="card-tag">${esc(t)}</span>`).join("")}
+          </div>
+          <div class="card-footer">
+            <button class="btn-try" aria-label="Try this use case: ${esc(uc.title)}">
+              Try this use case
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </button>
+          </div>`;
+
+        // Card click & keyboard open
+        const openModal = (e) => {
+          e.stopPropagation();
+          openUseCase(uc);
+        };
+
+        card.addEventListener("click", openModal);
+        card.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") openModal(e); });
+
+
+        cardGrid.appendChild(card);
+      });
+    }
+
+    /* ───────────────────────────────────────────────────────────────────────
+       OPEN MODAL
+    ─────────────────────────────────────────────────────────────────────── */
+    function openUseCase(uc) {
+      activeUseCase = uc;
+      const meta = ROLE_META[uc.role] || { cls: "role-pill-exec" };
+
+      document.getElementById("modalRolePill").className = `modal-role-pill ${meta.cls}`;
+      document.getElementById("modalRolePill").textContent = uc.role;
+      document.getElementById("modalCategory").textContent = uc.category;
+      document.getElementById("modalTitle").textContent = uc.title;
+      document.getElementById("modalSummary").textContent = uc.short_summary;
+      document.getElementById("modalPrompt").textContent = uc.starter_prompt;
+      document.getElementById("modalTags").innerHTML =
+        uc.tags.map(t => `<span class="modal-tag">${esc(t)}</span>`).join("");
+
+      // Reset copy button
+      copyPromptBtn.textContent = "";
+      copyPromptBtn.innerHTML = `
+        <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="8" y="8" width="10" height="10" rx="2"/><path d="M4 12H3a1 1 0 01-1-1V3a1 1 0 011-1h8a1 1 0 011 1v1"/>
+        </svg>
+        Copy Prompt`;
+      copyPromptBtn.classList.remove("copied");
+
+      modalOverlay.classList.add("open");
+      modal.scrollTop = 0;
+      document.body.style.overflow = "hidden";
+      modalClose.focus();
+    }
+
+    function closeModal() {
+      modalOverlay.classList.remove("open");
+      document.body.style.overflow = "";
+      activeUseCase = null;
+    }
+
+    /* ───────────────────────────────────────────────────────────────────────
+       COPY PROMPT
+    ─────────────────────────────────────────────────────────────────────── */
+    copyPromptBtn.addEventListener("click", () => {
+      if (!activeUseCase) return;
+      navigator.clipboard.writeText(activeUseCase.starter_prompt).then(() => {
+        copyPromptBtn.classList.add("copied");
+        copyPromptBtn.innerHTML = `
+          <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+          Copied!`;
+        setTimeout(() => {
+          copyPromptBtn.classList.remove("copied");
+          copyPromptBtn.innerHTML = `
+            <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="8" y="8" width="10" height="10" rx="2"/><path d="M4 12H3a1 1 0 01-1-1V3a1 1 0 011-1h8a1 1 0 011 1v1"/>
+            </svg>
+            Copy Prompt`;
+        }, 2000);
+      }).catch(() => {
+        // Fallback for environments where clipboard API is blocked
+        const ta = document.createElement("textarea");
+        ta.value = activeUseCase.starter_prompt;
+        ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select(); document.execCommand("copy");
+        document.body.removeChild(ta);
+        copyPromptBtn.classList.add("copied");
+        copyPromptBtn.textContent = "Copied!";
+        setTimeout(() => {
+          copyPromptBtn.classList.remove("copied");
+          copyPromptBtn.textContent = "Copy Prompt";
+        }, 2000);
+      });
+    });
+
+    /* ───────────────────────────────────────────────────────────────────────
+       MODAL CLOSE EVENTS
+    ─────────────────────────────────────────────────────────────────────── */
+    modalClose.addEventListener("click", closeModal);
+    modalCloseBot.addEventListener("click", closeModal);
+    modalOverlay.addEventListener("click", e => { if (e.target === modalOverlay) closeModal(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+    /* ───────────────────────────────────────────────────────────────────────
+       SEARCH INPUT
+    ─────────────────────────────────────────────────────────────────────── */
+    searchInput.addEventListener("input", () => {
+      searchQuery = searchInput.value;
+      searchClear.classList.toggle("visible", searchQuery.length > 0);
+      updateAll();
+    });
+
+    searchClear.addEventListener("click", () => {
+      searchInput.value = "";
+      searchQuery = "";
+      searchClear.classList.remove("visible");
+      updateAll();
+      searchInput.focus();
+    });
+
+    /* ───────────────────────────────────────────────────────────────────────
+       CLEAR ALL FILTERS
+    ─────────────────────────────────────────────────────────────────────── */
+    clearAllBtn.addEventListener("click", () => {
+      activeRole  = "All";
+      searchQuery = "";
+      searchInput.value = "";
+      searchClear.classList.remove("visible");
+      updateAll();
+    });
+
+    /* ───────────────────────────────────────────────────────────────────────
+       MASTER UPDATE FUNCTION
+    ─────────────────────────────────────────────────────────────────────── */
+    function updateAll() {
+      const filtered = getFiltered();
+      const isFiltered = activeRole !== "All" || searchQuery.length > 0;
+
+      // Update role buttons active state
+      roleFiltersEl.querySelectorAll(".role-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.role === activeRole);
+      });
+
+      // Update results count
+      resultsCount.innerHTML = isFiltered
+        ? `Showing <strong>${filtered.length}</strong> of ${USE_CASES.length} use cases`
+        : `<strong>${USE_CASES.length}</strong> use cases across all roles`;
+
+      // Show/hide clear all
+      clearAllBtn.classList.toggle("visible", isFiltered);
+
+      renderCards(filtered);
+    }
+
+    /* ───────────────────────────────────────────────────────────────────────
+       UTILITY: HTML escape
+    ─────────────────────────────────────────────────────────────────────── */
+    function esc(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /* ───────────────────────────────────────────────────────────────────────
+       INIT
+    ─────────────────────────────────────────────────────────────────────── */
+    buildRoleFilters();
+    updateAll();
+  </script>
+</body>
+</html>
